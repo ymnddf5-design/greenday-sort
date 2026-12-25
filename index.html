@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7EC">
+<title>GREEN DAY · 让垃圾回到自己的家</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FBF7EC'/%3E%3Cpath d='M26 7C16 6 8 10 7 18c0 4 3 6 6 6 8-1 12-9 13-17z' fill='%237FA86A' stroke='%232E2C28' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  /* ============================================================
+     GREEN DAY · 手绘绘本风格
+     奶油纸底 / 草木绿 / 粗墨线 / 圆胖手写体 / 胶囊按钮 / 大量留白
+     ============================================================ */
+  :root{
+    --paper:#FBF7EC;
+    --card:#FFFDF6;
+    --ink:#2E2C28;
+    --ink-soft:#6B6459;
+    --green:#7FA86A;
+    --green-deep:#4E7A45;
+    --green-pale:#DCE8CE;
+    --yellow:#F2D98B;
+    --beige:#EDE0C6;
+    --brick:#C9705F;
+    /* 四类配色（柔和版，仍能一眼区分） */
+    --c-recycle:#7FA8C9;
+    --c-kitchen:#7FA86A;
+    --c-harmful:#C9705F;
+    --c-other:#A9A296;
+    --hand:"Segoe Print","Bradley Hand","Comic Sans MS","PingFang SC",cursive;
+    --sans:"PingFang SC","Hiragino Sans GB","Yuanti SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(46,44,40,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- 手绘卡片 / 按钮 ---------- */
+  .card{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:30px 24px 32px 26px / 24px 30px 26px 32px;
+    box-shadow:6px 6px 0 rgba(46,44,40,.10);
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:11px 24px;font-weight:800;font-size:15px;
+    background:var(--card);cursor:pointer;
+    transition:transform .14s ease, box-shadow .14s ease;
+    box-shadow:3px 3px 0 rgba(46,44,40,.14);
+  }
+  .pill:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 rgba(46,44,40,.16)}
+  .pill:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(46,44,40,.14)}
+  .pill.dark{background:var(--ink);color:var(--card)}
+  .pill.green{background:var(--green);color:#fff}
+  .pill:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- 顶部导航 ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,247,236,.93);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid rgba(46,44,40,.14);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;height:70px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:1.6px;font-size:15px}
+  .logo svg{width:26px;height:26px}
+  .nav-links{display:flex;gap:6px;margin-left:auto}
+  .nav-links a{
+    font-size:14px;font-weight:700;color:var(--ink-soft);
+    padding:8px 14px;border-radius:999px;transition:.15s;border:2px solid transparent;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(127,168,106,.16)}
+  .nav-links a.on{color:var(--ink);background:var(--green-pale);border-color:var(--ink)}
+  .points{
+    display:inline-flex;align-items:center;gap:6px;
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:7px 14px;font-weight:800;font-size:13.5px;background:var(--yellow);
+    white-space:nowrap;
+  }
+
+  /* ---------- 首页 Hero ---------- */
+  .hero{position:relative;text-align:center;padding:56px 0 0}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:5px;color:var(--ink-soft);
+    font-weight:700;text-transform:uppercase;margin:0 0 20px;
+  }
+  .eyebrow::after{
+    content:"";display:block;width:44px;height:2px;background:var(--ink-soft);
+    margin:12px auto 0;border-radius:2px;
+  }
+  h1.big{
+    font-family:var(--hand);
+    font-size:clamp(44px,9vw,100px);
+    line-height:1.05;margin:0;letter-spacing:1px;
+    transform:rotate(-1.6deg);
+    font-weight:700;
+  }
+  h1.big .accent{color:var(--green-deep)}
+  .tagline{
+    margin:20px auto 0;max-width:520px;
+    font-size:16.5px;line-height:1.8;color:var(--ink-soft);font-weight:600;
+  }
+  .hero-cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* 漂浮的云：慢慢左右飘 + 轻轻起伏（只改 transform，不动 opacity） */
+  .float{position:absolute;pointer-events:none;will-change:transform}
+  .f-cloud-l{top:4px;left:-8px;width:150px;animation:drift 17s ease-in-out infinite}
+  .f-cloud-r{top:66px;right:4px;width:112px;animation:drift-back 21s ease-in-out infinite}
+  .f-cloud-s{top:168px;left:23%;width:74px;opacity:.85;animation:drift 25s ease-in-out infinite;animation-delay:-6s}
+  @keyframes drift{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(26px,-6px)}
+    50%{transform:translate(40px,2px)}
+    75%{transform:translate(16px,-4px)}
+    100%{transform:translate(0,0)}
+  }
+  @keyframes drift-back{
+    0%{transform:translate(0,0)}
+    30%{transform:translate(-22px,4px)}
+    60%{transform:translate(-38px,-5px)}
+    100%{transform:translate(0,0)}
+  }
+
+  /* 草地场景：高度随宽度自适应，不裁切、不留白 */
+  .meadow{margin-top:6px;position:relative;line-height:0}
+  .meadow svg{width:100%;height:auto;display:block}
+  .meadow .fig{position:absolute;width:auto;pointer-events:none}
+  .fig-coffee{bottom:8%;left:13%;height:clamp(30px,7.4vw,82px)}
+  .fig-cat{left:23%;bottom:9%;height:clamp(42px,9.8vw,106px)}
+  .fig-squirrel{left:36%;bottom:9%;height:clamp(32px,7.4vw,80px)}
+  .fig-stork{left:49%;bottom:11%;height:clamp(58px,13vw,142px)}
+  .fig-rabbit{right:7%;bottom:9%;height:clamp(36px,8.4vw,92px)}
+
+  /* ---------- 识别区 ---------- */
+  .sorter{padding:6px 0 10px;position:relative;z-index:2}
+  .sorter-head{text-align:center;margin-bottom:22px}
+  .sorter-head h2{
+    font-family:var(--hand);font-size:30px;margin:0 0 8px;font-weight:700;letter-spacing:.5px;
+  }
+  .sorter-head p{margin:0;color:var(--ink-soft);font-size:14px}
+
+  .upload-card{padding:26px}
+  .dropzone{
+    border:2.5px dashed var(--ink);
+    border-radius:22px;
+    background:rgba(220,232,206,.28);
+    padding:36px 22px 30px;
+    text-align:center;cursor:pointer;
+    transition:background .18s,border-color .18s;
+  }
+  .dropzone.drag{background:rgba(220,232,206,.62);border-color:var(--green-deep)}
+  .dropzone .mascot{
+    display:block;width:auto;height:128px;margin:0 auto 2px;
+  }
+  .dropzone h3{margin:10px 0 4px;font-size:17px;font-weight:800}
+  .dropzone p{margin:0;color:var(--ink-soft);font-size:13px}
+  .drop-actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  /* iOS 只认 label 的先天激活，且不能用 display:none 藏 input */
+  input[type=file]{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  #previewPane{display:none}
+  #previewPane.on{display:block}
+  .shot{
+    position:relative;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;
+    background:#EDE7D8;display:flex;align-items:center;justify-content:center;
+    min-height:220px;
+  }
+  .shot img{display:block;width:100%;max-height:340px;object-fit:contain}
+  .shot .loading{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;
+    background:rgba(251,247,236,.94);
+  }
+  .shot .loading.on{display:flex}
+  .dots{display:flex;gap:8px}
+  .dots i{width:11px;height:11px;border-radius:50%;background:var(--green-deep);display:block;
+    animation:hop .9s ease-in-out infinite}
+  .dots i:nth-child(2){animation-delay:.15s;background:var(--yellow)}
+  .dots i:nth-child(3){animation-delay:.3s;background:var(--brick)}
+  /* 只动位移：动画不推进也不影响可读性 */
+  @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .loading span{font-size:14px;font-weight:700;color:var(--ink-soft)}
+  .shot-meta{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--ink-soft)}
+  .shot-meta .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .shot-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+  /* ---------- 结果 ---------- */
+  #resultCard{display:none;margin-top:22px;padding:26px;scroll-margin-top:86px}
+  #resultCard.on{display:block}
+  .res-top{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .res-thumb{
+    width:132px;height:132px;flex:0 0 auto;
+    border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#EDE7D8;
+  }
+  .res-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .res-main{flex:1;min-width:220px}
+  .res-kicker{font-size:11.5px;letter-spacing:2.5px;color:var(--ink-soft);font-weight:700}
+  .res-title{
+    display:flex;align-items:center;gap:10px;margin:6px 0 2px;
+    font-family:var(--hand);font-size:34px;font-weight:700;line-height:1.15;
+  }
+  .res-icon{
+    width:auto;height:58px;flex:0 0 auto;object-fit:contain;
+  }
+  .conf-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .conf-label{font-size:12.5px;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  .conf-track{
+    flex:1;height:14px;border:2.5px solid var(--ink);border-radius:999px;
+    background:#F0EADA;overflow:hidden;min-width:90px;
+  }
+  .conf-fill{display:block;height:100%;width:0;border-radius:999px}
+  .conf-num{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+
+  .know{
+    margin-top:18px;padding:14px 16px;
+    border:2.5px solid var(--ink);border-radius:16px;
+    background:rgba(242,217,139,.30);
+    font-size:14px;line-height:1.75;
+  }
+  .reward{
+    margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--ink-soft);font-weight:700;
+  }
+  .reward b{color:var(--ink)}
+  .plus{
+    display:inline-flex;align-items:center;
+    background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;
+    padding:4px 12px;color:var(--ink);font-size:13px;font-weight:900;
+  }
+  .probs{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+  .prob{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+  .prob .lb{width:56px;white-space:nowrap;font-weight:700}
+  .prob .tk{flex:1;height:8px;border-radius:999px;background:#EDE7D8;overflow:hidden;border:1.5px solid rgba(46,44,40,.25)}
+  .prob .fl{display:block;height:100%;width:0;border-radius:999px}
+  .prob .pc{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+  .prob.top .lb,.prob.top .pc{color:var(--ink);font-weight:900}
+
+  /* ---------- 四个垃圾桶（只用插画 + 类别名，无边框） ---------- */
+  .bins{position:relative;padding:34px 0 10px}
+  .bins-head{text-align:center;margin-bottom:14px}
+  .bins-head h2{font-family:var(--hand);font-size:26px;margin:0;font-weight:700}
+  .bin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+  .bin{text-align:center;padding:6px 4px}
+  .bin img{
+    display:block;height:clamp(96px,15vw,132px);width:auto;max-width:100%;
+    margin:0 auto;
+  }
+  .bin .nm{font-weight:800;font-size:14px;margin-top:2px;letter-spacing:.5px}
+
+  @media (prefers-reduced-motion:reduce){
+    .float{animation:none !important}
+  }
+
+  /* ---------- 通用区块 ---------- */
+  .page{display:none;padding-bottom:10px}
+  .page.on{display:block}
+  .sec-title{
+    font-family:var(--hand);font-size:clamp(28px,4.6vw,44px);
+    margin:44px 0 10px;font-weight:700;transform:rotate(-.8deg);
+  }
+  .sec-sub{color:var(--ink-soft);font-size:14.5px;line-height:1.8;max-width:640px;margin:0 0 24px}
+
+  /* 图鉴 */
+  .coll-progress{
+    display:flex;align-items:center;gap:12px;margin:0 0 20px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--ink-soft);font-weight:700;
+  }
+  .coll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .item{
+    border:2.5px solid var(--ink);border-radius:18px;background:var(--card);
+    padding:14px 10px;text-align:center;position:relative;
+    box-shadow:3px 3px 0 rgba(46,44,40,.09);transition:transform .15s;
+    min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .item:hover{transform:translateY(-2px)}
+  .item .em{font-size:30px;line-height:1.2;display:block}
+  .item .nm{display:block;font-size:12.5px;font-weight:800;margin-top:6px}
+  .item .ct{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:2px}
+  .item.locked{background:#F3EEE0}
+  .item.locked .em{filter:grayscale(1);opacity:.4}
+  .item.locked .nm{color:#B6AE9E}
+  .item .lock{position:absolute;top:7px;right:9px;font-size:11px;color:#B6AE9E}
+
+  /* 小花园 */
+  .garden{margin-top:26px;padding:22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .garden .tree{width:120px;height:120px;flex:0 0 auto}
+  .garden .txt h3{margin:0 0 6px;font-size:17px;font-weight:900}
+  .garden .txt p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.75;max-width:420px}
+
+  /* 关于 */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .about-card{
+    padding:22px;background:var(--card);border:2.5px solid var(--ink);border-radius:22px;
+    box-shadow:4px 4px 0 rgba(46,44,40,.09);
+  }
+  .about-card h3{margin:0 0 10px;font-size:16px;font-weight:900}
+  .about-card p,.about-card li{font-size:13.5px;line-height:1.85;color:#4C473F}
+  .about-card ul{margin:0 0 12px;padding-left:18px}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1.5px dashed rgba(46,44,40,.16)}
+  .kv:last-child{border-bottom:0}
+  .kv b{font-weight:900}
+  table.metrics{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  table.metrics th,table.metrics td{padding:7px 6px;text-align:center;border-bottom:1.5px dashed rgba(46,44,40,.16)}
+  table.metrics th{font-weight:900;color:var(--ink-soft);font-size:11.5px}
+  table.metrics tr.best td{background:rgba(220,232,206,.55);font-weight:800}
+
+  /* 页脚 */
+  footer{
+    position:relative;
+    margin-top:40px;border-top:2px solid rgba(46,44,40,.16);
+    padding:26px 0 42px;text-align:center;
+  }
+  /* 边角的小浣熊：只是点缀，不参与布局 */
+  .petit{position:absolute;width:auto;pointer-events:none;opacity:.95}
+  .petit-l{left:10px;bottom:16px;height:58px}
+  .petit-r{right:10px;bottom:16px;height:62px}
+  .petit-b{right:6px;bottom:0;height:38px;opacity:.9}
+  footer .slogan{font-family:var(--hand);font-size:19px;font-weight:700;margin:0 0 8px}
+  footer .meta{font-size:12px;color:var(--ink-soft);line-height:1.95;margin:0}
+
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:var(--ink);color:var(--card);font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;z-index:99;max-width:86vw;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  #guard{display:none;margin:14px 0 0;padding:12px 16px;border-radius:16px;
+    border:2.5px solid var(--brick);background:#FBEDE9;color:#8E4034;font-size:13px;line-height:1.7}
+  #guard.show{display:block}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:820px){
+    .coll-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .probs{grid-template-columns:1fr}
+    .bin-grid{gap:2px}
+    .bin .nm{font-size:12.5px}
+    .f-cloud-l{width:108px}
+    .f-cloud-r{width:84px;top:54px}
+    .f-cloud-s{display:none}
+    .nav-links a{padding:7px 10px;font-size:13px}
+    .logo span{display:none}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .upload-card{padding:18px}
+    .dropzone{padding:26px 14px 24px}
+    .res-title{font-size:27px}
+    .res-thumb{width:96px;height:96px}
+    .hero{padding-top:34px}
+    .sorter-head h2{font-size:24px}
+    .nav-inner{height:62px;gap:8px}
+    .petit{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#/home" aria-label="GREEN DAY 首页">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 6C16 5 7 9 6 18c0 4 3 7 7 7 9-1 13-10 14-19z" fill="#DCE8CE"/>
+        <path d="M6 26c3-7 8-11 14-14"/>
+      </svg>
+      <span>GREEN DAY</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/collection" data-nav="collection">Collection</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <div class="points" title="Green Points">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E2C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5C12 4 5 7 5 13c0 3 2 5 5 5 6 0 9-7 10-13z" fill="#7FA86A"/></svg>
+      <span id="ptNav">0</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="guard">
+    <b>现在是直接双击打开的本地文件，识别会失败。</b>
+    请先启动服务，再访问 <b>http://127.0.0.1:7861</b>。
+  </div>
+</div>
+
+<main class="wrap">
+<!-- ============================================================
+     首页
+     ============================================================ -->
+<section class="page on" id="view-home">
+
+  <div class="hero">
+    <svg class="float f-cloud-l" viewBox="0 0 120 60" fill="none" stroke="#2E2C28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 44c-6 0-9-5-6-10 2-4 7-4 9-1 0-7 8-11 14-7 3-8 15-7 17 1 7-2 12 4 9 10-2 5-8 7-13 7z" fill="#FFFDF6"/>
+    </svg>
+    <svg class="float f-cloud-r" viewBox="0 0 120 60" fill="none" stroke="#2E2C28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 42c-6 0-9-5-6-9 2-4 7-3 8 0 1-6 9-9 14-5 4-6 14-4 15 3 6-1 10 5 7 9-2 3-6 4-10 4z" fill="#FFFDF6"/>
+    </svg>
+    <svg class="float f-cloud-s" viewBox="0 0 90 46" fill="none" stroke="#2E2C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 34c-5 0-7-4-5-7 2-3 6-2 6 0 0-5 7-8 11-4 3-5 11-3 11 2 5-1 8 4 5 7-1 2-5 2-8 2z" fill="#FFFDF6"/>
+    </svg>
+
+    <p class="eyebrow">SORT · LEARN · GROW</p>
+    <h1 class="big">LET'S <span class="accent">SORT</span> IT!</h1>
+    <p class="tagline">让每一份垃圾，都找到自己的家。<br>拍一张照片，剩下的交给它。</p>
+    <div class="hero-cta">
+      <a class="pill dark" href="#sorter">
+        开始识别
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="pill" href="#/collection">看看图鉴</a>
+    </div>
+  </div>
+
+  <div class="meadow" aria-hidden="true">
+    <svg viewBox="0 0 1000 230" preserveAspectRatio="xMidYMax slice" fill="none">
+      <path d="M0 150c90-26 180-30 270-8 70 17 150 20 220 6 90-18 180-22 260 0 90 25 180 24 250 4v78H0z" fill="#E4EDD6"/>
+      <path d="M0 168c120-18 230-14 340 4 110 18 230 16 340-2 100-16 210-16 320 4v56H0z" fill="#CFE0B8"/>
+
+      <!-- 左侧大树 -->
+      <g stroke="#2E2C28" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 196c2-30-2-52 0-72 1-12-4-18-4-26"/>
+        <path d="M96 168c-14-6-22-14-26-26M96 150c14-4 22-12 28-24"/>
+        <path d="M60 92c-14-16 2-38 24-34 4-16 28-18 36-4 16-6 30 8 26 22 16 10 6 32-12 32-6 10-24 12-32 4-12 8-28 2-30-10-8 2-12-6-12-10z" fill="#86AE6E"/>
+        <path d="M74 76c4-8 14-8 16 0" stroke-width="2.4" opacity=".5"/>
+      </g>
+
+      <!-- 草丛 -->
+      <g stroke="#4E7A45" stroke-width="2.6" stroke-linecap="round">
+        <path d="M40 196c4-10 5-14 6-20M48 196c2-8 5-12 9-16M300 198c4-10 5-14 6-20M308 198c2-8 5-12 9-16M700 196c4-10 5-14 6-20M708 196c2-8 5-12 9-16M860 198c4-10 5-12 6-18M868 198c2-7 5-11 9-15"/>
+      </g>
+
+      <!-- 小花 -->
+      <g stroke="#2E2C28" stroke-width="2.2" stroke-linecap="round">
+        <g transform="translate(196 174)">
+          <path d="M0 16v-9M0 11c-3-1-4-3-4-5M0 11c3-1 4-3 4-5" stroke-width="1.8"/>
+          <circle cx="0" cy="1" r="2.4" fill="#FFFDF6"/><circle cx="-4" cy="-2.4" r="2.4" fill="#FFFDF6"/>
+          <circle cx="4" cy="-2.4" r="2.4" fill="#FFFDF6"/><circle cx="0" cy="-5.8" r="2.4" fill="#FFFDF6"/>
+          <circle cx="0" cy="-2.4" r="1.3" fill="#F2D98B" stroke="none"/>
+        </g>
+        <g transform="translate(398 182)">
+          <path d="M0 14v-8M0 10c-3-1-4-3-4-5M0 10c3-1 4-3 4-5" stroke-width="1.8"/>
+          <circle cx="0" cy="1" r="2.2" fill="#FFFDF6"/><circle cx="-3.6" cy="-2" r="2.2" fill="#FFFDF6"/>
+          <circle cx="3.6" cy="-2" r="2.2" fill="#FFFDF6"/><circle cx="0" cy="-5.2" r="2.2" fill="#FFFDF6"/>
+          <circle cx="0" cy="-2" r="1.2" fill="#F2D98B" stroke="none"/>
+        </g>
+        <g transform="translate(648 176)">
+          <path d="M0 15v-9M0 10c-3-1-4-3-4-5M0 10c3-1 4-3 4-5" stroke-width="1.8"/>
+          <circle cx="0" cy="1" r="2.4" fill="#FFFDF6"/><circle cx="-4" cy="-2.4" r="2.4" fill="#FFFDF6"/>
+          <circle cx="4" cy="-2.4" r="2.4" fill="#FFFDF6"/><circle cx="0" cy="-5.8" r="2.4" fill="#FFFDF6"/>
+          <circle cx="0" cy="-2.4" r="1.3" fill="#F2D98B" stroke="none"/>
+        </g>
+      </g>
+
+    </svg>
+
+    <!-- 手绘素材：草地上的小动物（站一只小浣熊，其余是配套插画） -->
+    <img class="fig fig-coffee" src="raccoon_coffee.png" alt="" aria-hidden="true">
+    <img class="fig fig-cat" src="ref_cat.png" alt="" aria-hidden="true">
+    <img class="fig fig-squirrel" src="ref_squirrel.png" alt="" aria-hidden="true">
+    <img class="fig fig-stork" src="ref_stork.png" alt="" aria-hidden="true">
+    <img class="fig fig-rabbit" src="ref_rabbit.png" alt="" aria-hidden="true">
+  </div>
+
+  <section class="sorter" id="sorter">
+    <div class="sorter-head">
+      <h2>它该扔哪个桶？</h2>
+      <p>拍一张，或者从相册选一张，马上告诉你答案</p>
+    </div>
+
+    <div class="card upload-card">
+      <div id="idlePane">
+        <div class="dropzone" id="dropzone">
+          <img class="mascot" src="raccoon_camera.png" alt="拿着相机的小浣熊">
+          <h3>把垃圾放进取景框，拍一下</h3>
+          <p>也可以从相册选，或把图片拖到这里</p>
+          <div class="drop-actions">
+            <label class="pill green" for="fileCam">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              拍照识别
+            </label>
+            <label class="pill" for="fileAlbum">上传本地图片</label>
+          </div>
+        </div>
+        <input type="file" id="fileCam" accept="image/*" capture="environment">
+        <input type="file" id="fileAlbum" accept="image/*">
+      </div>
+
+      <div id="previewPane">
+        <div class="shot">
+          <img id="preview" alt="待识别的图片">
+          <div class="loading" id="loading">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>正在分辨，稍等一下…</span>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>
+          <span class="fname" id="fname">图片</span>
+        </div>
+        <div class="shot-actions">
+          <button class="pill dark" id="btnGo" type="button">
+            开始识别
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="pill" id="btnAgain" type="button">重新上传</button>
+        </div>
+      </div>
+
+      <div id="resultCard">
+        <div class="res-top">
+          <div class="res-thumb"><img id="resThumb" alt="识别图片"></div>
+          <div class="res-main">
+            <div class="res-kicker">识别结果</div>
+            <div class="res-title">
+              <img class="res-icon" id="resIcon" src="bin_recycle.png" alt="">
+              <span id="resLabel">—</span>
+            </div>
+            <div class="conf-row">
+              <span class="conf-label">把握程度</span>
+              <span class="conf-track"><span class="conf-fill" id="confFill"></span></span>
+              <span class="conf-num" id="confNum">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="know" id="knowBox"></div>
+
+        <div class="reward">
+          <span class="plus" id="plusTag">+10 Green Points</span>
+          <span id="rewardText">累计 <b id="ptTotal">0</b> 分</span>
+        </div>
+
+        <div class="probs" id="probs"></div>
+
+        <div class="shot-actions">
+          <button class="pill" id="btnAgain2" type="button">再试一张</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bins">
+    <div class="bins-head"><h2>四个桶，各管一摊</h2></div>
+    <div class="bin-grid" id="binGrid"></div>
+  </section>
+
+</section>
+
+<!-- ============================================================
+     图鉴
+     ============================================================ -->
+<section class="page" id="view-collection">
+  <h2 class="sec-title">My Collection</h2>
+  <p class="sec-sub">每识别对一次，就点亮一格图鉴。还没解锁的，先留个问号等你来发现。</p>
+
+  <div class="coll-progress">
+    <span>收集进度</span>
+    <span class="conf-track" style="max-width:200px;flex:1"><span class="conf-fill" id="collFill" style="background:var(--green)"></span></span>
+    <span id="collCount">0 / 12</span>
+  </div>
+
+  <div class="coll-grid" id="collGrid"></div>
+
+  <div class="card garden">
+    <svg class="tree" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M60 112V72" stroke="#2E2C28" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M60 94c-8-2-13-7-15-13M60 86c8-2 13-6 16-11" stroke="#2E2C28" stroke-width="2.8" stroke-linecap="round"/>
+      <g id="gardenCrown">
+        <path d="M42 62c-10-4-12-18-2-24 0-10 12-16 20-10 6-10 22-8 24 4 12 2 12 18 0 22-2 8-12 10-18 6-8 6-18 4-24 2z" fill="#DCE8CE" stroke="#2E2C28" stroke-width="3.2" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="txt">
+      <h3>My Garden</h3>
+      <p id="gardenTxt">小树还在发芽。识别次数越多，它长得越茂盛。</p>
+      <p style="margin-top:8px;font-weight:800;color:var(--ink)">成长值 <span id="growthNum">0</span> / 30</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     关于
+     ============================================================ -->
+<section class="page" id="view-about">
+  <h2 class="sec-title">About this little world</h2>
+  <p class="sec-sub">课程作业做成的小工具：用卷积神经网络，帮你看清手里这件东西该扔哪儿。</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>它是什么</h3>
+      <p>垃圾分类的难点从来不是"有没有桶"，而是"这个到底算哪类"。纸巾算其他垃圾还是可回收？骨头算厨余吗？这套系统把判断交给模型：拍一张照片，它给出四个类别里最可能的一个，并把四类分数都摊开给你看。</p>
+      <p style="margin-bottom:0">页面上的小浣熊是它的人格化形象——在垃圾桶里翻找的小家伙，最懂分类。</p>
+    </div>
+
+    <div class="about-card">
+      <h3>模型怎么工作</h3>
+      <ul>
+        <li>图片缩放到 160×160，按 ImageNet 均值方差归一化</li>
+        <li>ResNet18 卷积骨干逐层提取特征，从边缘到部件</li>
+        <li>分类头输出 4 个分数，softmax 转成概率</li>
+        <li>取概率最大的一类作为答案</li>
+      </ul>
+      <div class="kv"><span>骨干</span><b>ResNet18（ImageNet 预训练）</b></div>
+      <div class="kv"><span>参数量</span><b>11.18 M</b></div>
+      <div class="kv"><span>输入尺寸</span><b>160 × 160</b></div>
+      <div class="kv"><span>推理设备</span><b>CPU</b></div>
+    </div>
+
+    <div class="about-card">
+      <h3>训练数据</h3>
+      <p>四分类垃圾图像共 <b>14317</b> 张，按类别内部 7:2:1 划分。</p>
+      <div class="kv"><span>可回收物</span><b>8837 张</b></div>
+      <div class="kv"><span>厨余垃圾</span><b>2996 张</b></div>
+      <div class="kv"><span>有害垃圾</span><b>828 张</b></div>
+      <div class="kv"><span>其他垃圾</span><b>1656 张</b></div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">类别最不均衡处相差 10.6 倍，训练用了按频次反比的加权损失。</p>
+    </div>
+
+    <div class="about-card">
+      <h3>测试表现</h3>
+      <table class="metrics">
+        <tr><th>模型</th><th>准确率</th><th>宏 F1</th></tr>
+        <tr><td>cnn_base</td><td>0.5056</td><td>0.4516</td></tr>
+        <tr><td>cnn_deep</td><td>0.5230</td><td>0.4629</td></tr>
+        <tr><td>cnn_gelu</td><td>0.4763</td><td>0.4123</td></tr>
+        <tr class="best"><td>resnet18_pt</td><td>0.8478</td><td>0.7756</td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">测试集 1432 张。自建小网络卡在 50% 左右，换成预训练骨干后提升到 84.78%。</p>
+    </div>
+
+    <div class="about-card" style="grid-column:1/-1">
+      <h3>一个识别案例</h3>
+      <p>棕色玻璃瓶，模型给出的结果：</p>
+      <div class="kv"><span>预测类别</span><b>可回收物</b></div>
+      <div class="kv"><span>置信度</span><b>0.964</b></div>
+      <div class="kv"><span>其余三类</span><b>有害 0.035 / 厨余 0.002 / 其他 0.000</b></div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">玻璃属于可回收物，投放前请清空内容物并冲洗。模型在背景干净的商品图上表现最好；实拍时杂物多、光线暗，分数会变分散——分数拉开才说明它判得稳。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="petit petit-l" src="raccoon_idle.png" alt="" aria-hidden="true">
+  <img class="petit petit-r" src="raccoon_sit.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <p class="slogan">分类不是麻烦，是给东西一个体面的归处。</p>
+    <p class="meta">GREEN DAY · 人工智能导论课程大作业<br>网页端模型 resnet18_pt（int8 量化）· 测试集准确率 84.99% · 结果仅供参考</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="ort.min.js"></script>
+<script>
+/* ============================================================
+   基础配置
+   类别顺序必须与训练端一致：0 可回收 / 1 厨余 / 2 有害 / 3 其他
+   ============================================================ */
+const CLASSES = [
+  { label:"可回收物", color:"var(--c-recycle)", ink:"#4A7295", icon:"♻️", img:"bin_recycle.png",
+    tip:"玻璃、塑料、纸箱、金属。投放前清空内容物，能冲就冲一下。", bins:"清空 · 冲净 · 压扁" },
+  { label:"厨余垃圾", color:"var(--c-kitchen)", ink:"#4E7A45", icon:"🥬", img:"bin_kitchen.png",
+    tip:"剩饭剩菜、果皮菜叶、蛋壳。沥干水分，把包装袋摘掉再扔。", bins:"沥干 · 去包装" },
+  { label:"有害垃圾", color:"var(--c-harmful)", ink:"#9E4B3B", icon:"⚠️", img:"bin_harmful.png",
+    tip:"电池、灯管、过期药品、油漆。单独投放，千万别混进其他垃圾。", bins:"单独 · 勿混投" },
+  { label:"其他垃圾", color:"var(--c-other)", ink:"#6F6A60", icon:"🗑️", img:"bin_other.png",
+    tip:"纸巾、陶瓷、一次性餐具、烟头。难回收又没有毒害，走这一桶。", bins:"干燥 · 打包" }
+];
+const ORDER = [0,1,2,3];
+
+/* 图鉴：每类 3 个代表物品 */
+const COLLECTION = [
+  [ {em:"🍾",nm:"玻璃瓶"}, {em:"📰",nm:"旧报纸"}, {em:"🥫",nm:"易拉罐"} ],
+  [ {em:"🍎",nm:"果核"},   {em:"🥬",nm:"菜叶"},   {em:"🍚",nm:"剩饭"} ],
+  [ {em:"🔋",nm:"废电池"}, {em:"💊",nm:"过期药"}, {em:"💡",nm:"荧光灯"} ],
+  [ {em:"🧻",nm:"纸巾"},   {em:"🍽️",nm:"陶瓷片"}, {em:"🚬",nm:"烟头"} ]
+];
+const PER_POINT = 10;
+
+const el = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+if (IS_FILE) el("guard").classList.add("show");
+
+/* ---------- 本地持久化 ---------- */
+const KEY_PT = "greenday.points";
+const KEY_UL = "greenday.unlocks";
+function loadNum(k){ try{ return parseInt(localStorage.getItem(k)||"0",10)||0; }catch(e){ return 0; } }
+function saveNum(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
+function loadUnlocks(){ try{ return JSON.parse(localStorage.getItem(KEY_UL)||"{}")||{}; }catch(e){ return {}; } }
+function saveUnlocks(o){ try{ localStorage.setItem(KEY_UL,JSON.stringify(o)); }catch(e){} }
+
+let points = loadNum(KEY_PT);
+let unlocks = loadUnlocks();   /* { "0":2, "1":1, ... } 每类已解锁数量 */
+
+/* ---------- 顶部积分 + 小花园 ---------- */
+function paintPoints(){
+  el("ptNav").textContent = points;
+  const pt = el("ptTotal");      // 结果区重写 innerHTML 会重建这个节点，须判空
+  if (pt) pt.textContent = points;
+  const g = Math.min(points, 30);
+  el("growthNum").textContent = g;
+  const stages = [
+    "小树还在发芽。识别次数越多，它长得越茂盛。",
+    "长出第一片叶子了，继续。",
+    "枝丫舒展开了，已经有点像一棵树。",
+    "长得挺茂盛，谢啦。"
+  ];
+  el("gardenTxt").textContent = stages[g >= 30 ? 3 : g >= 18 ? 2 : g >= 8 ? 1 : 0];
+  const k = (0.72 + Math.min(g, 30) / 30 * 0.3).toFixed(3);
+  const crown = el("gardenCrown");
+  if (crown) crown.setAttribute("transform", "translate(60 46) scale(" + k + ") translate(-60 -46)");
+}
+
+/* ---------- 图鉴 ---------- */
+function paintCollection(){
+  const grid = el("collGrid");
+  grid.innerHTML = "";
+  let total = 0;
+  COLLECTION.forEach((items, ci)=>{
+    const n = Math.min(unlocks[ci] || 0, items.length);
+    total += n;
+    items.forEach((it, ii)=>{
+      const on = ii < n;
+      const d = document.createElement("div");
+      d.className = "item" + (on ? "" : " locked");
+      d.innerHTML =
+        '<span class="lock">' + (on ? "" : "🔒") + '</span>' +
+        '<span class="em">' + (on ? it.em : "❓") + '</span>' +
+        '<span class="nm">' + (on ? it.nm : "未解锁") + '</span>' +
+        '<span class="ct">' + CLASSES[ci].label + '</span>';
+      grid.appendChild(d);
+    });
+  });
+  el("collCount").textContent = total + " / 12";
+  el("collFill").style.width = (total / 12 * 100).toFixed(1) + "%";
+}
+
+/* ---------- 四个垃圾桶：只留插画和类别名 ---------- */
+function paintBins(){
+  const g = el("binGrid");
+  g.innerHTML = "";
+  CLASSES.forEach(c=>{
+    const d = document.createElement("div");
+    d.className = "bin";
+    d.innerHTML =
+      '<img src="' + c.img + '" alt="' + c.label + '垃圾桶">' +
+      '<div class="nm">' + c.label + '</div>';
+    g.appendChild(d);
+  });
+}
+
+/* ============================================================
+   识别流程
+   ============================================================ */
+let pickedFile = null;
+let busy = false;
+
+el("dropzone").addEventListener("click", e=>{
+  if (e.target.closest("label")) return;   /* label 自己会唤起，避免弹两次 */
+  el("fileAlbum").click();
+});
+["dragenter","dragover"].forEach(t=> el("dropzone").addEventListener(t, e=>{
+  e.preventDefault(); el("dropzone").classList.add("drag");
+}));
+["dragleave","drop"].forEach(t=> el("dropzone").addEventListener(t, e=>{
+  e.preventDefault(); el("dropzone").classList.remove("drag");
+}));
+el("dropzone").addEventListener("drop", e=>{
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) takeFile(f);
+});
+el("fileCam").onchange = e => takeFile(e.target.files[0]);
+el("fileAlbum").onchange = e => takeFile(e.target.files[0]);
+window.addEventListener("paste", e=>{
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (const it of items){
+    if (it.type.indexOf("image") === 0){ takeFile(it.getAsFile()); break; }
+  }
+});
+
+el("btnAgain").onclick = reset;
+el("btnAgain2").onclick = reset;
+el("btnGo").onclick = recognize;
+
+function takeFile(file){
+  if (!file) return;
+  if (!file.type.startsWith("image/")){ toast("请选择图片文件"); return; }
+  pickedFile = file;
+  el("idlePane").style.display = "none";
+  el("previewPane").classList.add("on");
+  el("resultCard").classList.remove("on");
+  el("preview").src = URL.createObjectURL(file);
+  el("fname").textContent = file.name || "拍照图片";
+  const s = el("sorter");
+  if (s) s.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+function reset(){
+  pickedFile = null;
+  el("idlePane").style.display = "";
+  el("previewPane").classList.remove("on");
+  el("resultCard").classList.remove("on");
+  el("fileCam").value = "";
+  el("fileAlbum").value = "";
+  el("preview").removeAttribute("src");
+}
+
+/* 手机原图动辄 4-8MB，先缩到长边 900 再传 */
+function shrink(file){
+  return new Promise(resolve=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      const max = 900;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const k = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * k); h = Math.round(h * k);
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b => resolve(b || file), "image/jpeg", 0.9);
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+async function recognize(){
+  if (!pickedFile || busy) return;
+  if (IS_FILE){ toast("请用网站地址打开本页（github.io），本地双击无法加载模型"); return; }
+
+  busy = true;
+  el("btnGo").disabled = true;
+  el("loading").classList.add("on");
+  el("resultCard").classList.remove("on");
+
+  try{
+    if (!sess) el("loading").innerHTML =
+      "<div class='dots'><i></i><i></i><i></i></div><span>首次使用要先下载模型（约 11MB），稍等一下…</span>";
+    const data = await predictLocal(pickedFile);
+    showResult(data);
+  }catch(err){
+    toast(err.message || "识别失败，请刷新重试");
+  }finally{
+    busy = false;
+    el("btnGo").disabled = false;
+    el("loading").classList.remove("on");
+  }
+}
+
+/* ============================================================
+   浏览器端推理（onnxruntime-web，纯静态，无需后端）
+   模型：resnet18_pt_int8.onnx（QDQ 静态量化，测试集 84.99%）
+   输入 1×3×160×160，ImageNet 均值方差；输出 4 类 logits
+   ============================================================ */
+const IMG = 160;
+const MEAN = [0.485, 0.456, 0.406];
+const STD  = [0.229, 0.224, 0.225];
+let sess = null;
+let sessLoading = null;
+
+function loadModel(){
+  if (sess) return Promise.resolve(sess);
+  if (sessLoading) return sessLoading;
+  sessLoading = (async () => {
+    ort.env.wasm.wasmPaths = new URL("./", location.href).href;
+    ort.env.wasm.numThreads = 1;       /* GitHub Pages 没有 COOP/COEP，只能单线程 */
+    ort.env.logLevel = "error";
+    const url = "model_int8.onnx";
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("模型下载失败（" + resp.status + "）");
+    const buf = await resp.arrayBuffer();
+    sess = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] });
+    return sess;
+  })();
+  sessLoading.catch(() => { sessLoading = null; });
+  return sessLoading;
+}
+
+/* 图片 → 1×3×160×160 的 float32 张量 */
+async function toTensor(file){
+  const blob = await shrink(file);          /* 先缩到长边 900，省内存 */
+  const bmp = await createImageBitmap(blob);
+  const cv = document.createElement("canvas");
+  cv.width = IMG; cv.height = IMG;
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(bmp, 0, 0, IMG, IMG);
+  const px = ctx.getImageData(0, 0, IMG, IMG).data;
+  const f = new Float32Array(3 * IMG * IMG);
+  const plane = IMG * IMG;
+  for (let i = 0; i < plane; i++){
+    f[i]               = (px[i * 4]     / 255 - MEAN[0]) / STD[0];
+    f[plane + i]       = (px[i * 4 + 1] / 255 - MEAN[1]) / STD[1];
+    f[plane * 2 + i]   = (px[i * 4 + 2] / 255 - MEAN[2]) / STD[2];
+  }
+  return new ort.Tensor("float32", f, [1, 3, IMG, IMG]);
+}
+
+async function predictLocal(file){
+  const s = await loadModel();
+  const input = await toTensor(file);
+  const out = await s.run({ input });
+  const logits = Array.from(out.logits.data);
+  const mx = Math.max.apply(null, logits);
+  const ex = logits.map(v => Math.exp(v - mx));
+  const sum = ex.reduce((a, b) => a + b, 0);
+  const probs = ex.map(v => v / sum);
+  let best = 0;
+  for (let i = 1; i < probs.length; i++) if (probs[i] > probs[best]) best = i;
+  return {
+    ok: true,
+    pred_index: best,
+    pred_label: CLASSES[best].label,
+    confidence: probs[best],
+    probs: probs.map((p, i) => ({ label: CLASSES[i].label, p: p })),
+    model: "resnet18_pt_int8"
+  };
+}
+
+function showResult(d){
+  const idx = d.pred_index;
+  const c = CLASSES[idx];
+  const pct = d.confidence * 100;
+
+  el("resThumb").src = el("preview").src;
+  el("resIcon").src = c.img;
+  el("resIcon").alt = c.label;
+  el("resLabel").textContent = d.pred_label;
+  el("resLabel").style.color = c.ink;
+  el("confNum").textContent = pct.toFixed(1) + "%";
+  el("confFill").style.background = c.color;
+  el("confFill").style.width = Math.max(pct, 2) + "%";   /* 直接给终值，不依赖动画推进 */
+
+  /* 知识卡：按置信度换说法，不假装很确定 */
+  let extra = "";
+  if (pct < 60) extra = "这次它不太确定。建议你自己再判断一下，或者让物体居中、背景干净一点重拍。";
+  else if (pct < 85) extra = "把握一般——画面里东西多、或者光有点暗时容易拿不准，换个角度再拍一张会更准。";
+
+  el("knowBox").innerHTML =
+    "<b>" + c.label + " · " + c.bins + "</b><br>" + c.tip +
+    (extra ? "<br><span style='color:#6B6459'>" + extra + "</span>" : "");
+
+  /* 四类分数 */
+  const map = {};
+  d.probs.forEach(p => map[p.label] = p.p);
+  const wrap = el("probs");
+  wrap.innerHTML = "";
+  ORDER.forEach(i=>{
+    const cc = CLASSES[i];
+    const p = map[cc.label] || 0;
+    const row = document.createElement("div");
+    row.className = "prob" + (i === idx ? " top" : "");
+    row.innerHTML =
+      '<span class="lb">' + cc.label + '</span>' +
+      '<span class="tk"><span class="fl" style="background:' + cc.color + '"></span></span>' +
+      '<span class="pc">' + (p * 100).toFixed(1) + '%</span>';
+    wrap.appendChild(row);
+    row.querySelector(".fl").style.width = Math.max(p * 100, p > 0 ? 1.5 : 0) + "%";
+  });
+
+  /* 积分 + 图鉴解锁 */
+  points += PER_POINT;
+  saveNum(KEY_PT, points);
+  const before = Math.min(unlocks[idx] || 0, COLLECTION[idx].length);
+  unlocks[idx] = Math.min(before + 1, COLLECTION[idx].length);
+  saveUnlocks(unlocks);
+  const gotNew = unlocks[idx] > before;
+
+  el("plusTag").textContent = "+" + PER_POINT + " Green Points";
+  el("rewardText").innerHTML = gotNew
+    ? '累计 <b id="ptTotal">' + points + '</b> 分 · 图鉴里 <b>' + COLLECTION[idx][before].nm + '</b> 解锁了'
+    : '累计 <b id="ptTotal">' + points + '</b> 分 · 这一类图鉴已经集齐';
+
+  paintPoints();
+  paintCollection();
+  el("resultCard").classList.add("on");
+  const rc = el("resultCard");
+  if (rc) rc.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+/* ---------- 路由 ---------- */
+function route(){
+  const raw = (location.hash || "#/home").replace("#/", "");
+  const name = (raw === "collection" || raw === "about") ? raw : "home";
+  ["home","collection","about"].forEach(n=>{
+    el("view-" + n).classList.toggle("on", n === name);
+  });
+  document.querySelectorAll(".nav-links a").forEach(a=>{
+    a.classList.toggle("on", a.dataset.nav === name);
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- toast ---------- */
+let tid;
+function toast(msg){
+  const t = el("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(tid);
+  tid = setTimeout(()=> t.classList.remove("on"), 2800);
+}
+
+/* ---------- 启动 ---------- */
+paintBins();
+paintPoints();
+paintCollection();
+route();
+</script>
+</body>
+</html>
