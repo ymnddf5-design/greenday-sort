@@ -11,7 +11,7 @@
      GREEN DAY · 手绘绘本风格
      奶油纸底 / 草木绿 / 粗墨线 / 圆胖手写体 / 胶囊按钮 / 大量留白
      ============================================================ */
-  @font-face{font-family:"Patrick Hand";src:url("patrick-hand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"GD Hand";src:url("mali-600.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
   :root{
     --paper:#FBF7EC;
     --card:#FFFDF6;
@@ -28,7 +28,7 @@
     --c-kitchen:#7FA86A;
     --c-harmful:#C9705F;
     --c-other:#A9A296;
-    --hand:"Patrick Hand","Segoe Print","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",cursive;
+    --hand:"Segoe Print","GD Hand","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",cursive;
     --sans:"PingFang SC","Hiragino Sans GB","Yuanti SC","Microsoft YaHei",system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -333,7 +333,7 @@
   .petit-l{left:10px;bottom:16px;height:58px}
   .petit-r{right:10px;bottom:16px;height:62px}
   .petit-b{right:6px;bottom:0;height:38px;opacity:.9}
-  footer .slogan{font-family:var(--hand);font-size:19px;font-weight:700;margin:0 0 8px}
+  footer .slogan{font-family:var(--hand);font-size:19px;font-weight:700;margin:0 0 8px;text-wrap:balance;padding:0 10px}
   footer .meta{font-size:12px;color:var(--ink-soft);line-height:1.95;margin:0}
 
   #toast{
@@ -665,7 +665,7 @@
   <img class="petit petit-r" src="raccoon_sit.png" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="slogan">分类不是麻烦，是给垃圾一个体面的归处。</p>
-    <p class="meta">GREEN DAY · 人工智能导论课程大作业<br>网页端模型 resnet18_pt（int8 量化）· 测试集准确率 84.99% · 结果仅供参考</p>
+    <p class="meta">GREEN DAY<br>网页端模型 resnet18_pt（int8 量化）· 测试集准确率 84.99% · 结果仅供参考</p>
   </div>
 </footer>
 
