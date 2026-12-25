@@ -11,6 +11,7 @@
      GREEN DAY · 手绘绘本风格
      奶油纸底 / 草木绿 / 粗墨线 / 圆胖手写体 / 胶囊按钮 / 大量留白
      ============================================================ */
+  @font-face{font-family:"Patrick Hand";src:url("patrick-hand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   :root{
     --paper:#FBF7EC;
     --card:#FFFDF6;
@@ -27,7 +28,7 @@
     --c-kitchen:#7FA86A;
     --c-harmful:#C9705F;
     --c-other:#A9A296;
-    --hand:"Segoe Print","Bradley Hand","Comic Sans MS","PingFang SC",cursive;
+    --hand:"Patrick Hand","Segoe Print","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",cursive;
     --sans:"PingFang SC","Hiragino Sans GB","Yuanti SC","Microsoft YaHei",system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -136,14 +137,14 @@
   }
 
   /* 草地场景：高度随宽度自适应，不裁切、不留白 */
-  .meadow{margin-top:6px;position:relative;line-height:0}
+  .meadow{margin-top:6px;position:relative;line-height:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
   .meadow svg{width:100%;height:auto;display:block}
   .meadow .fig{position:absolute;width:auto;pointer-events:none}
-  .fig-coffee{bottom:8%;left:13%;height:clamp(30px,7.4vw,82px)}
-  .fig-cat{left:23%;bottom:9%;height:clamp(42px,9.8vw,106px)}
-  .fig-squirrel{left:36%;bottom:9%;height:clamp(32px,7.4vw,80px)}
-  .fig-stork{left:49%;bottom:11%;height:clamp(58px,13vw,142px)}
-  .fig-rabbit{right:7%;bottom:9%;height:clamp(36px,8.4vw,92px)}
+  .fig-coffee{bottom:8%;left:13%;height:clamp(34px,8.4vw,120px)}
+  .fig-cat{left:23%;bottom:9%;height:clamp(44px,10.4vw,150px)}
+  .fig-squirrel{left:36%;bottom:9%;height:clamp(32px,7.6vw,110px)}
+  .fig-stork{left:49%;bottom:11%;height:clamp(60px,13.6vw,190px)}
+  .fig-rabbit{right:7%;bottom:9%;height:clamp(38px,8.8vw,132px)}
 
   /* ---------- 识别区 ---------- */
   .sorter{padding:6px 0 10px;position:relative;z-index:2}
@@ -561,7 +562,7 @@
   </section>
 
   <section class="bins">
-    <div class="bins-head"><h2>四个桶，各管一摊</h2></div>
+    <div class="bins-head"><h2>给垃圾找到它们的家</h2></div>
     <div class="bin-grid" id="binGrid"></div>
   </section>
 
@@ -609,7 +610,6 @@
     <div class="about-card">
       <h3>它是什么</h3>
       <p>垃圾分类的难点从来不是"有没有桶"，而是"这个到底算哪类"。纸巾算其他垃圾还是可回收？骨头算厨余吗？这套系统把判断交给模型：拍一张照片，它给出四个类别里最可能的一个，并把四类分数都摊开给你看。</p>
-      <p style="margin-bottom:0">页面上的小浣熊是它的人格化形象——在垃圾桶里翻找的小家伙，最懂分类。</p>
     </div>
 
     <div class="about-card">
@@ -664,7 +664,7 @@
   <img class="petit petit-l" src="raccoon_idle.png" alt="" aria-hidden="true">
   <img class="petit petit-r" src="raccoon_sit.png" alt="" aria-hidden="true">
   <div class="wrap">
-    <p class="slogan">分类不是麻烦，是给东西一个体面的归处。</p>
+    <p class="slogan">分类不是麻烦，是给垃圾一个体面的归处。</p>
     <p class="meta">GREEN DAY · 人工智能导论课程大作业<br>网页端模型 resnet18_pt（int8 量化）· 测试集准确率 84.99% · 结果仅供参考</p>
   </div>
 </footer>
@@ -724,7 +724,7 @@ function paintPoints(){
     "小树还在发芽。识别次数越多，它长得越茂盛。",
     "长出第一片叶子了，继续。",
     "枝丫舒展开了，已经有点像一棵树。",
-    "长得挺茂盛，谢啦。"
+    "长得挺茂盛，谢谢你的举手之劳。"
   ];
   el("gardenTxt").textContent = stages[g >= 30 ? 3 : g >= 18 ? 2 : g >= 8 ? 1 : 0];
   const k = (0.72 + Math.min(g, 30) / 30 * 0.3).toFixed(3);
